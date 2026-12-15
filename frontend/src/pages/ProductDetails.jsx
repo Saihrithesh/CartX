@@ -28,7 +28,7 @@ const ProductDetails = () => {
         setQuantity(1);
         setAdded(false);
 
-        const res = await axios.get(`http://localhost:5000/api/products/${id}`);
+        const res = await axios.get(`/api/products/${id}`);
         setProduct(res.data.product);
         setRelatedProducts(res.data.relatedProducts || []);
         setLoading(false);

@@ -48,7 +48,7 @@ const Checkout = () => {
         image: item.product.images?.[0] || '',
       }));
 
-      const res = await axios.post('http://localhost:5000/api/orders', {
+      const res = await axios.post('/api/orders', {
         shippingAddress: {
           address,
           city,

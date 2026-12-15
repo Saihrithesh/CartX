@@ -27,7 +27,7 @@ const ProductManagement = () => {
   const fetchProducts = async () => {
     try {
       setLoading(true);
-      const res = await axios.get('http://localhost:5000/api/products', {
+      const res = await axios.get('/api/products', {
         params: { keyword, pageSize: 50 },
       });
       setProducts(res.data.products || []);
@@ -68,7 +68,7 @@ const ProductManagement = () => {
   const handleDelete = async (id, title) => {
     if (window.confirm(`Are you sure you want to delete "${title}"?`)) {
       try {
-        await axios.delete(`http://localhost:5000/api/products/${id}`);
+        await axios.delete(`/api/products/${id}`);
         fetchProducts();
       } catch (err) {
         alert(err.response?.data?.message || 'Delete failed.');
@@ -96,9 +96,9 @@ const ProductManagement = () => {
     try {
       setSaving(true);
       if (editingId) {
-        await axios.put(`http://localhost:5000/api/products/${editingId}`, payload);
+        await axios.put(`/api/products/${editingId}`, payload);
       } else {
-        await axios.post('http://localhost:5000/api/products', payload);
+        await axios.post('/api/products', payload);
       }
       setSaving(false);
       setIsModalOpen(false);

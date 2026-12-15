@@ -6,7 +6,7 @@ const CartContext = createContext();
 
 export const useCart = () => useContext(CartContext);
 
-const API_URL = 'http://localhost:5000/api/cart';
+const API_URL = '/api/cart';
 
 export const CartProvider = ({ children }) => {
   const { user, token } = useAuth();

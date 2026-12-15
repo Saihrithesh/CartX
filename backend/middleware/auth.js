@@ -1,5 +1,6 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const { getJwtSecret } = require('../config/jwt');
 
 const protect = async (req, res, next) => {
   let token;
@@ -13,7 +14,7 @@ const protect = async (req, res, next) => {
       token = req.headers.authorization.split(' ')[1];
 
       // Verify token
-      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'cartx_jwt_secret_key_123456');
+      const decoded = jwt.verify(token, getJwtSecret());
 
       // Get user from the token, exclude password
       req.user = await User.findById(decoded.id).select('-password');

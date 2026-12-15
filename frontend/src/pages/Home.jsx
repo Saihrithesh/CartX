@@ -57,7 +57,7 @@ const Home = () => {
         if (rating) params.rating = rating;
         if (inStock) params.inStock = 'true';
 
-        const res = await axios.get('http://localhost:5000/api/products', { params });
+        const res = await axios.get('/api/products', { params });
         setProducts(res.data.products || []);
         setTotalPages(res.data.pages || 1);
         setLoading(false);

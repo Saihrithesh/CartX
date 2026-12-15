@@ -11,7 +11,7 @@ const OrderManagement = () => {
     try {
       setLoading(true);
       setError(null);
-      const res = await axios.get('http://localhost:5000/api/admin/orders');
+      const res = await axios.get('/api/admin/orders');
       setOrders(res.data || []);
       setLoading(false);
     } catch (err) {
@@ -27,7 +27,7 @@ const OrderManagement = () => {
 
   const handleStatusChange = async (id, newStatus) => {
     try {
-      await axios.put(`http://localhost:5000/api/orders/${id}`, {
+      await axios.put(`/api/orders/${id}`, {
         status: newStatus,
       });
       fetchOrders(); // Refresh table data
